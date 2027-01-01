@@ -1,5 +1,6 @@
 import { TECKEN, FARGER, ENTAL, nyttBord, nyGiv, agera, fortsatt, mojligt, pott, beskriv, valor, farg } from './motor.js';
 import { NIVAER, vy, rad, valj } from './ai.js';
+import { GIVAR, Guide } from './intro.js';
 import { hjalplage, HJALPTEXT, tips, gallerDet, misstag, bedom, genomgang, lage, tal, verb } from './tips.js';
 
 const $ = id => document.getElementById(id);
@@ -38,9 +39,9 @@ const AI = [
 ];
 
 // --- Vyer -------------------------------------------------------------------
-let b = null, inst = null, korning = 0, fart = 1, logg = [], rek = null, drag = null, visarTips = true, vantar = null, hoppar = false;
+let b = null, inst = null, korning = 0, fart = 1, logg = [], rek = null, drag = null, visarTips = true, vantar = null, hoppar = false, manus = null;
 function visa(id) { for (const v of ['start', 'niva', 'bord']) $(v).hidden = v !== id; scrollTo(0, 0); }
-document.querySelectorAll('[data-till]').forEach(k => k.addEventListener('click', () => { korning++; visaStart(); }));
+document.querySelectorAll('[data-till]').forEach(k => k.addEventListener('click', () => { korning++; avslutaIntro(); visaStart(); }));
 document.querySelectorAll('[data-stang]').forEach(k => k.addEventListener('click', () => k.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
@@ -53,6 +54,7 @@ function visaStart() {
   const s = minne.las('spel', null);
   $('fortsatt').hidden = !s;
   $('motAi').textContent = s ? 'Nytt spel mot AI' : 'Spela mot AI';
+  $('spelaIntro').textContent = minne.las('introKlar', false) ? 'Spela introduktionen igen' : 'Ny på poker? Spela introduktionen';
   $('motAi').style.cssText = s ? 'background:var(--panel);color:#fff' : '';
   visa('start');
 }
@@ -78,28 +80,87 @@ function ritaVag() {
   hog('hogJag', val.jag, Math.max(0, val.ai - val.jag)); hog('hogAi', val.ai, 0);
   [$('hjalpRubrik').textContent, $('hjalpText').textContent] = HJALPTEXT[hjalplage(val.jag, val.ai)];
 }
-$('satt').addEventListener('click', () => borja({ ...val, marker: Array(val.antal + 1).fill(1000), knapp: -1, givar: 0, raknat: [0, 0] }));
+const nyttSpel = () => borja({ ...val, marker: Array(val.antal + 1).fill(1000), knapp: -1, givar: 0, raknat: [0, 0] });
+// Den som är helt ny får spela introduktionen första gången.
+$('satt').addEventListener('click', () => { if (val.jag === 0 && !minne.las('introKlar', false)) introducera(nyttSpel); else nyttSpel(); });
+$('spelaIntro').addEventListener('click', () => introducera(() => { ritaNiva(); visa('niva'); }));
 
 // --- Spelet -----------------------------------------------------------------
 function borja(s) {
   korning++;
   inst = s;
   visarTips = true;
+  dukaBord(s);
+  spelaGiv();
+}
+function dukaBord(s) {
   b = nyttBord(s.marker.map((m, i) => ({ marker: m, niva: i ? s.ai : s.jag, namn: i ? AI[i - 1][0] : 'Du' })));
   b.knapp = s.knapp;
   $('motspelare').className = s.marker.length === 4 ? 'tre-mot' : '';
   visa('bord');
-  spelaGiv();
 }
-const spara = () => { Object.assign(inst, { marker: b.spelare.map(p => p.marker), knapp: b.knapp }); minne.spara('spel', inst); };
+
+// --- Introduktionen -----------------------------------------------------------
+function avslutaIntro() { manus?.guide.stang(); manus = null; $('fraga').disabled = false; }
+async function introducera(sedan) {
+  const min = ++korning;
+  avslutaIntro();
+  const klar = () => { korning++; avslutaIntro(); minne.spara('introKlar', true); sedan(); };
+  const guide = new Guide(klar);
+  inst = { jag: 0, ai: 2, antal: 1, marker: [1000, 1000], knapp: 0, givar: 0, raknat: [0, 0] };
+  visarTips = false;
+  dukaBord(inst);
+  $('fraga').disabled = true;
+  for (const g of GIVAR) {
+    manus = { ...g, ai: [...g.ai], tur: [...g.tur], guide };
+    b.knapp = g.knappFore;
+    const k = await spelaGiv();
+    if (k !== korning) return;
+    for (const s of g.slut) {
+      await guide.visa(s, null);
+      if (s.lista) await new Promise(r => { visaLista(); $('lista').addEventListener('close', r, { once: true }); });
+      if (k !== korning) return;
+    }
+  }
+  klar();
+}
+// Går igenom stegen för spelarens tur och låter bara rätt knapp fungera.
+async function introTur(v, klar) {
+  const { guide, tur } = manus, min = korning, steg = tur.shift();
+  ritaDrag(v, null, () => {});
+  const las = () => $('drag').querySelectorAll('button').forEach(k => { k.disabled = true; });
+  las();
+  for (const s of steg) {
+    lys(s.lys);
+    if (!s.gor) { await guide.visa(s, $(s.mal)); if (min !== korning) return; continue; }
+    const valj = d => { guide.dolj(); klar(d); };
+    const k = $('drag').children[{ lägg: 0, syna: 1, höj: 2 }[s.gor]];
+    k.disabled = false; k.classList.add('rek', 'puff');
+    const ny = k.cloneNode(true);
+    if (s.gor === 'höj') ny.querySelector('small').textContent = 'välj belopp';
+    k.replaceWith(ny);
+    ny.addEventListener('click', () => {
+      if (s.gor !== 'höj') return valj({ typ: s.gor });
+      hojPanel(v, s.belopp, null, valj);
+      const ok = $('drag').lastElementChild;
+      $('drag').firstElementChild.disabled = true;
+      $('hojPanel').inert = true;
+      guide.visa({ gor: 'höj', ...s.panel }, ok, { rakna: false });
+    }, { once: true });
+    guide.visa(s, ny);
+  }
+}
+
+const spara = () => { if (manus) return; Object.assign(inst, { marker: b.spelare.map(p => p.marker), knapp: b.knapp }); minne.spara('spel', inst); };
 const lageNu = () => hjalplage(inst.jag, inst.ai);
 const sov = ms => new Promise(r => setTimeout(r, lugnt.matches ? Math.min(ms, 500) * fart : ms * fart));
 
 async function spelaGiv() {
   const min = ++korning;
+  $('hojPanel').inert = false;
   if ($('genomgang').open) $('genomgang').close();
   spara();
-  nyGiv(b);
+  nyGiv(b, Math.random, manus?.lek);
   logg = []; fart = 1; rek = null; hoppar = false;
   tomt();
   ritaMot(); ritaPott();
@@ -110,6 +171,7 @@ async function spelaGiv() {
   ritaMin();
   vanta('Korten delas ut');
   await sov(800);
+  if (manus) for (const s of manus.start) { if (min !== korning) return; await manus.guide.visa(s, $(s.mal)); }
   while (min === korning && b.fas !== 'klar') {
     if (b.fas === 'agera') {
       const i = b.tur;
@@ -122,7 +184,7 @@ async function spelaGiv() {
         vanta('');
       } else {
         vanta(`${b.spelare[i].namn} tänker`);
-        const t = performance.now(), d = valj(vy(b, i), b.spelare[i].niva);
+        const t = performance.now(), d = manus ? manus.ai.shift() : valj(vy(b, i), b.spelare[i].niva);
         await sov(Math.max(0, 750 + Math.random() * 500 - (performance.now() - t)));
         if (min !== korning) return;
         gor(d);
@@ -141,6 +203,7 @@ async function spelaGiv() {
     } else fortsatt(b);
   }
   if (min === korning) slut();
+  return min;
 }
 
 function gor(d) {
@@ -198,7 +261,7 @@ const vyLugn = () => ({ kort: b.spelare[0].kort, bord: b.bord, gata: b.bord.leng
 function lys(kort = []) { document.querySelectorAll('#hand .kort,#gemensamma .kort').forEach(k => k.classList.toggle('lys', kort.includes(+k.dataset.k))); }
 function tomt() { $('tips').replaceChildren(); $('tips').style.width = '100%'; lys(); $('hojPanel').hidden = true; $('bord').classList.remove('hojer'); }
 function vanta(text) {
-  if (b.spelare[0].lagt && !hoppar) return $('drag').replaceChildren(knapp('Hoppa till nästa giv', '', () => { fart = 0; hoppar = true; vanta(''); }, 'rek'));
+  if (b.spelare[0].lagt && !hoppar && !manus) return $('drag').replaceChildren(knapp('Hoppa till nästa giv', '', () => { fart = 0; hoppar = true; vanta(''); }, 'rek'));
   $('drag').replaceChildren(el('p', '', text));
 }
 function knapp(text, under, gor, klass = '') {
@@ -240,6 +303,7 @@ function ritaTips(t) {
 function minTur() {
   const v = vy(b, 0);
   rek = rad(v);
+  if (manus) return new Promise(klar => { introTur(v, klar); });
   const hjalp = lageNu();
   const auto = visarTips && (hjalp === 'full' || hjalp === 'regler' || (hjalp === 'viktigt' && gallerDet(v, rek)));
   return new Promise(klar => {
@@ -336,6 +400,7 @@ function slut() {
   $('tips').replaceChildren(t);
   if (!jag.lagt) ritaMin();
   $('mina').textContent = tal(jag.marker);
+  if (manus) { $('tips').replaceChildren(); return $('drag').replaceChildren(el('p', '', '')); }
   inst.givar++;
   for (const x of logg) { inst.raknat[0]++; if (x.kostnad < 5) inst.raknat[1]++; }
   spara();

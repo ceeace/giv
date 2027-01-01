@@ -133,3 +133,16 @@ dialog[open]{animation:upp .3s both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #bord.hojer{--hh:clamp(80px,14dvh,150px);grid-template-rows:44px auto auto auto minmax(8px,1fr) auto auto}#bord.hojer .tip{display:none}
 @media (min-height:950px) and (min-width:600px){:root{--bh:128px;--hh:236px}.vy{max-width:600px}#bord{font-size:19px}.tip p{font-size:19px}.tip h1{font-size:27px}}
+
+/* introduktion */
+.guideskugga{position:fixed;z-index:20;border-radius:18px;box-shadow:0 0 0 200vmax rgba(4,18,12,.66);outline:4px solid var(--ljus);transition:left .3s,top .3s,width .3s,height .3s}
+.guideskugga::before{content:"";position:fixed;inset:0}
+.guideskugga.slapp{pointer-events:none;box-shadow:0 0 0 200vmax rgba(4,18,12,.28)}#hand{transition:translate .3s}.guideskugga.slapp::before{display:none}
+.guideskugga.klar{box-shadow:none;outline:0}
+.guide{position:fixed;z-index:21;left:12px;right:12px;max-width:496px;margin:auto;background:var(--ljus);color:var(--natt);border-radius:22px;padding:10px 16px 14px;box-shadow:0 6px 0 rgba(0,0,0,.25);animation:pop .35s both}
+.guide h1{font-size:23px}.guide p{font-size:17px;line-height:1.35;margin-top:4px}
+.guide .knapp{width:100%;min-height:50px;margin-top:12px;font-size:18px}
+.guiderad{display:flex;align-items:center;gap:14px}.framsteg{flex:1;height:6px;border-radius:3px;background:#D9AE72;overflow:hidden}.framsteg i{display:block;height:100%;border-radius:3px;background:var(--natt)}
+.hoppa{background:none;min-height:36px;padding:0;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.drag button:disabled{opacity:.35;cursor:default}
+@media (min-height:950px) and (min-width:600px){.guide{max-width:560px}}
