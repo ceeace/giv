@@ -1,12 +1,13 @@
 # Giv
 
-Pokerspel för telefoner där hjälpen anpassar sig efter spelarnas nivå.
+Texas hold'em för telefonen där hjälpen anpassar sig efter spelarnas nivå. Spela mot en till tre AI-motståndare, även utan internet.
 
-Just nu finns bara ett **kopplingstest**: två enheter skannar varandras QR-koder och kopplas ihop direkt med WebRTC, utan konto och utan server.
-
-- `koppling.js` – anslutningen mellan enheterna
-- `app.js`, `index.html`, `stil.css` – testsidan
-- `sw.js` – sparar sidan för användning utan internet
+- `motor.js` – reglerna: kort, satsningar, sidopotter, vem som vinner
+- `ai.js` – vinstchans, AI:ns drag och det rekommenderade draget
+- `tips.js` – hjälpen på fyra nivåer, varningar och genomgång
+- `spel.js`, `index.html`, `spel.css` – bordet
+- `koppling/` – test för att koppla ihop två enheter direkt, utan konto och server
+- `test/motor.mjs` – kör med `node test/motor.mjs`
 
 Inget byggsteg. Starta lokalt med `python3 -m http.server` och öppna `http://localhost:8000`.
 

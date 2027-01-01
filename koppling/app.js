@@ -244,5 +244,5 @@ document.querySelectorAll('[data-kopiera]').forEach(b => b.addEventListener('cli
 }));
 
 lasHash();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
 window.givTest = { get link() { return link; } };
