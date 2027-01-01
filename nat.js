@@ -3,7 +3,7 @@
 // servern. Ur koden räknas både krypteringsnyckeln och ett rumsnummer fram, och servern får
 // bara rumsnumret. Det går inte att räkna baklänges till koden.
 
-const ADRESS = ''; // wss://giv.<ditt namn>.workers.dev
+const ADRESS = 'wss://giv.yzj44b9qvn.workers.dev';
 const lokalt = ['localhost', '127.0.0.1'].includes(location.hostname);
 export const SERVER = (lokalt && localStorage.getItem('giv-server')) || ADRESS;
 
