@@ -7,6 +7,8 @@ Texas hold'em för telefonen där hjälpen anpassar sig efter spelarnas nivå. S
 - `tips.js` – hjälpen på fyra nivåer, varningar och genomgång
 - `intro.js` – introduktionen: två guidade givar
 - `spel.js`, `index.html`, `spel.css` – bordet
+- `nat.js` – spel med vänner via internet, krypterat i telefonen
+- `server/` – liten Cloudflare Worker som skickar de krypterade meddelandena vidare
 - `koppling/` – test för att koppla ihop två enheter direkt, utan konto och server
 - `test/motor.mjs` – kör med `node test/motor.mjs`
 

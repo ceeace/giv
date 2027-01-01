@@ -146,3 +146,11 @@ dialog[open]{animation:upp .3s both}
 .hoppa{background:none;min-height:36px;padding:0;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .drag button:disabled{opacity:.35;cursor:default}
 @media (min-height:950px) and (min-width:600px){.guide{max-width:560px}}
+
+/* vänner */
+.knapp.svag{background:var(--panel);color:#fff;font-size:18px;min-height:52px}.knapp:disabled{opacity:.45}
+.falt{font-size:20px;font-weight:700;display:block}.falt input{display:block;width:100%;margin-top:8px;height:52px;border:0;border-radius:14px;background:#fff;color:var(--natt);font:600 19px "Familjen Grotesk",system-ui,sans-serif;padding:0 16px;-webkit-user-select:text;user-select:text}
+.qr{background:#fff;border-radius:22px;padding:16px;align-self:center;width:min(100%,32dvh);min-width:200px;aspect-ratio:1}.qr svg{display:block;width:100%;height:100%}
+.sittplats{display:flex;align-items:center;gap:12px;min-height:58px}.sittplats .ansikte{width:46px;height:46px}.sittplats b{display:block;line-height:1.2}.sittplats span{color:var(--dov);font-size:15px}.sittplats.borta{opacity:.5}
+.bjudkod{align-self:center;font-size:25px;font-weight:700;letter-spacing:.04em;color:var(--ljus);-webkit-user-select:all;user-select:all}
+#kodFalt{letter-spacing:.06em;text-transform:uppercase}#kodFel:empty{display:none}
