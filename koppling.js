@@ -121,6 +121,7 @@ export function addressKind(a) {
   if (a.endsWith('.local')) return 'dold adress';
   if (a.includes(':')) return /^fe[89ab]/i.test(a) ? 'IPv6 länk' : /^f[cd]/i.test(a) ? 'IPv6 lokal' : 'IPv6';
   if (a.startsWith('172.20.10.')) return 'surfzon';
+  if (a.startsWith('10.2.0.')) return 'troligen Proton VPN (10.2.0.x)';
   if (a.startsWith('192.0.0.')) return 'surfzon 192.0.0.x';
   if (/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(a)) return 'lokalt nät ' + a.split('.')[0] + '.x';
   return 'IPv4';
@@ -139,6 +140,7 @@ export async function host() {
     const a = unpack(text);
     if (!a || a.kind !== 'G') return 'fel kod';
     if (a.ref !== link.ref) return 'gammal kod';
+    link.theirs = a.candidates.map(c => addressKind(c.candidate.split(' ')[4]));
     await link.pc.setRemoteDescription({ type: 'answer', sdp: a.sdp });
     keepTrying(link, a.candidates);
     return 'ok';
@@ -154,6 +156,7 @@ export async function join(text) {
   await link.pc.setRemoteDescription({ type: 'offer', sdp: o.sdp });
   await link.pc.setLocalDescription(await link.pc.createAnswer());
   await gathered(link.pc);
+  link.theirs = o.candidates.map(c => addressKind(c.candidate.split(' ')[4]));
   link.answer = pack('G', link.pc.localDescription.sdp, o.ufrag);
   link.addresses = unpack(link.answer).candidates.map(c => addressKind(c.candidate.split(' ')[4]));
   keepTrying(link, o.candidates);

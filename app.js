@@ -1,9 +1,16 @@
 import { host, join, unpack } from './koppling.js';
 
 const $ = id => document.getElementById(id);
-const VERSION = 'test 1';
+const VERSION = 'test 2';
 const vyer = ['start', 'vard', 'kamera', 'gast', 'vantar', 'klar', 'fel'];
-const visa = id => { vyer.forEach(v => { $(v).hidden = v !== id; }); scrollTo(0, 0); };
+const visa = id => {
+  vyer.forEach(v => { $(v).hidden = v !== id; });
+  // Frågan om nät och VPN följer med till den skärm där resultatet kopieras.
+  const kopiera = $(id).querySelector('[data-kopiera]');
+  if (kopiera) kopiera.before($('villkor'));
+  scrollTo(0, 0);
+};
+const VPN_ADRESS = /Proton/;
 
 const minne = {
   get: k => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -91,6 +98,7 @@ function misslyckas(rubrik, text, lista = true) {
   kameraAv();
   rapport.status = 'misslyckades: ' + rubrik;
   rapport.ice = link?.pc.iceConnectionState;
+  rapport.andras = link?.theirs?.join(', ');
   link?.close();
   $('felRubrik').textContent = rubrik;
   $('felText').textContent = text;
@@ -143,7 +151,8 @@ $('bjud').addEventListener('click', async () => {
     lyssna(link);
     rapport.egna = link.addresses.join(', ') || 'inga';
     qr($('vardQr'), location.origin + location.pathname + '#' + link.invite, 'QR-kod som öppnar bordet');
-    $('vardAdress').textContent = link.addresses.length ? '' : 'Ingen nätverksadress hittades. Kontrollera att wifi är på.';
+    $('vardAdress').textContent = !link.addresses.length ? 'Ingen nätverksadress hittades. Kontrollera att wifi är på.'
+      : link.addresses.every(a => VPN_ADRESS.test(a)) ? 'Safari ser bara VPN-adressen. Då kommer din vän troligen inte fram. Pausa VPN och bjud in igen.' : '';
     visa('vard');
     hallTand();
   } catch (e) {
@@ -228,7 +237,7 @@ document.querySelectorAll('[data-kopiera]').forEach(b => b.addEventListener('cli
   const valt = n => document.querySelector(`input[name=${n}]:checked`)?.value || 'ej valt';
   const os = navigator.userAgent.match(/(?:OS|Version)[ /](\d+[._]\d+)/)?.[1]?.replace('_', '.') || '?';
   const text = [`Giv ${VERSION}`, `Resultat: ${rapport.status || 'inget'}`, `Roll: ${roll || '-'}`, `Nät: ${valt('nat')}, ${valt('vpn')}`,
-    `Svarstid: ${rapport.svarstid ? rapport.svarstid + ' ms' : '-'}`, `Väg: ${rapport.vag || '-'}`, `Egna adresser: ${rapport.egna || '-'}`,
+    `Svarstid: ${rapport.svarstid ? rapport.svarstid + ' ms' : '-'}`, `Väg: ${rapport.vag || '-'}`, `Egna adresser: ${rapport.egna || '-'}`, `Den andras adresser: ${rapport.andras ?? link?.theirs?.join(', ') ?? '-'}`,
     `Kort mottagna: ${rapport.mottagna || 0}, avbrott: ${rapport.tapp || 0}`, rapport.ice ? `ICE: ${rapport.ice}` : '',
     `Enhet: ${/iPad|Macintosh/.test(navigator.userAgent) ? 'iPad/Mac' : /iPhone/.test(navigator.userAgent) ? 'iPhone' : 'annan'} ${os}`].filter(Boolean).join('\n');
   try { await navigator.clipboard.writeText(text); notis('Kopierat. Klistra in det i chatten.'); } catch { prompt('Kopiera texten:', text); }
