@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giv – kopplingstest</title>
+<meta name="description" content="Testar att koppla ihop två telefoner direkt, utan konto och server.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E2F22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Giv">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" href="icons/180.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<main id="start" class="vy">
+  <div class="bord" aria-hidden="true"><div class="solfjader" id="solfjader"></div></div>
+  <div class="text">
+    <h1 class="logo">Giv</h1>
+    <p class="ingress">Kopplingstest. Två enheter skannar varandra och skickar kort, utan konto och server.</p>
+  </div>
+  <div class="knappar">
+    <button class="knapp" id="bjud">Bjud in en vän</button>
+    <p class="liten">Din vän behöver inte trycka på något här, bara skanna koden du får upp.</p>
+  </div>
+</main>
+
+<main id="vard" class="vy" hidden>
+  <button class="tillbaka" data-hem aria-label="Börja om"></button>
+  <div class="text">
+    <h1>Låt din vän skanna</h1>
+    <p>Använd den vanliga kameran. Ni behöver vara på samma wifi eller surfzon.</p>
+  </div>
+  <div class="qr" id="vardQr"></div>
+  <p class="liten mitt" id="vardAdress"></p>
+  <div class="knappar"><button class="knapp" id="skanna">Skanna din väns svarskod</button></div>
+</main>
+
+<main id="kamera" class="vy" hidden>
+  <button class="tillbaka" id="kameraTillbaka" aria-label="Tillbaka till koden"></button>
+  <div class="text">
+    <h1>Skanna svarskoden</h1>
+    <p id="kameraText" role="status">Håll kameran mot koden på din väns skärm.</p>
+  </div>
+  <div class="sokare"><video id="video" playsinline muted></video></div>
+</main>
+
+<main id="gast" class="vy" hidden>
+  <button class="tillbaka" data-hem aria-label="Börja om"></button>
+  <div class="text">
+    <h1>Visa koden för din vän</h1>
+    <p>När den är skannad är ni ihopkopplade. Lämna inte sidan under tiden.</p>
+  </div>
+  <div class="qr" id="gastQr"></div>
+  <p class="liten mitt" id="gastAdress"></p>
+  <div class="knappar"><button class="knapp svag" id="gastKamera">Fungerar det inte? Tillåt kameran</button></div>
+</main>
+
+<main id="vantar" class="vy" hidden>
+  <div class="text mittvy">
+    <h1>Kopplar ihop er</h1>
+    <p>Det tar oftast några sekunder.</p>
+    <div class="marker" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</main>
+
+<main id="klar" class="vy" hidden>
+  <div class="text">
+    <h1 id="klarRubrik">Ihopkopplade</h1>
+    <p id="klarText" role="status">Skicka ett kort till din vän.</p>
+  </div>
+  <div class="filt" id="filt"><p class="liten" id="tomt">Kort du får landar här.</p></div>
+  <div class="knappar">
+    <button class="knapp" id="skicka">Skicka ett kort</button>
+    <fieldset><legend>Så testade vi</legend>
+      <div class="val" id="natval">
+        <label><input type="radio" name="nat" value="hotellets wifi"><span>Hotellets wifi</span></label>
+        <label><input type="radio" name="nat" value="surfzon"><span>Surfzon</span></label>
+        <label><input type="radio" name="nat" value="annat wifi"><span>Annat wifi</span></label>
+      </div>
+      <div class="val tva" id="vpnval">
+        <label><input type="radio" name="vpn" value="VPN på"><span>VPN på</span></label>
+        <label><input type="radio" name="vpn" value="VPN av"><span>VPN av</span></label>
+      </div>
+    </fieldset>
+    <button class="knapp svag" data-kopiera>Kopiera resultatet</button>
+  </div>
+</main>
+
+<main id="fel" class="vy" hidden>
+  <div class="text">
+    <h1 id="felRubrik">Det gick inte att koppla ihop er</h1>
+    <p id="felText"></p>
+    <ol id="felLista">
+      <li>Kontrollera att båda är på samma wifi.</li>
+      <li>På hotell: dela surfzon från en iPhone och anslut den andra enheten till den.</li>
+      <li>Slå på Tillåt LAN-anslutningar i Proton VPN, eller pausa VPN.</li>
+      <li>Låt den andra enheten bjuda in i stället.</li>
+    </ol>
+  </div>
+  <div class="knappar">
+    <button class="knapp" data-hem>Försök igen</button>
+    <button class="knapp svag" data-kopiera>Kopiera resultatet</button>
+  </div>
+</main>
+
+<div id="notis" role="status" hidden></div>
+<script src="lib/qrcode.js"></script>
+<script src="lib/jsqr.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
