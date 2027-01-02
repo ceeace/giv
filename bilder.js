@@ -1,6 +1,7 @@
 // Ritade bilder som text: kort, brickor och de små borden i spelväljaren.
 import { TECKEN, valor, farg } from './motor.js';
 import { TECKNING } from './gemensamt.js';
+import { bricka } from './brickor.js';
 
 const FARG = ['#12294A', '#C2392B', '#C2392B', '#12294A'];
 export const k = t => TECKEN.indexOf(t.slice(0, -1)) * 4 + 'shrk'.indexOf(t.at(-1));
@@ -17,5 +18,6 @@ const svg = (b, h, inne) => `<svg viewBox="0 0 ${b} ${h}" aria-hidden="true">${i
 export const BORD = {
   holdem: () => svg(156, 162, '<circle cx="78" cy="37" r="13" fill="#C2392B"/><circle cx="78" cy="37" r="10.5" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="5.5 5.5"/><circle cx="78" cy="37" r="7" fill="#C2392B"/>'
     + ['Qs', '7s', '2r', 'Jh', '9k'].map((t, i) => kortbild(k(t), 14 + i * 26, 58, 24)).join('') + kortbild(k('As'), 48, 104, 30, -6) + kortbild(k('Ks'), 78, 104, 30, 6)),
-  klondike: () => svg(156, 162, [[0, 'Ks'], [1, '9r'], [2, '3k'], [3, '7h']].map(([n, t], i) => Array.from({ length: n }, (_, j) => baksidebild(18 + i * 31, 42 + j * 9, 27)).join('') + kortbild(k(t), 18 + i * 31, 42 + n * 9, 27)).join(''))
+  klondike: () => svg(140, 106, [[0, 'Ks'], [1, '9r'], [2, '3k'], [3, '7h']].map(([n, t], i) => Array.from({ length: n }, (_, j) => baksidebild(8 + i * 32, 20 + j * 9, 28)).join('') + kortbild(k(t), 8 + i * 32, 20 + n * 9, 28)).join('')),
+  mahjong: () => svg(340, 162, ['c5', 'ost', 'b2', 't3', 'gron', 'b6', 't1', 'c9', 'syd', 'b8', 'c3', 't7'].map((t, i) => bricka(t, 44 + (i % 6) * 42, 20 + Math.floor(i / 6) * 57, 42)).join('') + bricka('rod', 122, 42, 42) + bricka('c7', 164, 42, 42))
 };

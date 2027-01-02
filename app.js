@@ -2,10 +2,14 @@
 import { $, el, minne, visa } from './gemensamt.js';
 import { BORD } from './bilder.js';
 import { start, visaStart } from './holdem.js';
+import * as klondike from './klondike-bord.js';
+import * as mahjong from './mahjong-bord.js';
 
 // fortsatt: finns ett sparat spel att gå tillbaka till?
 const SPEL = [
-  { id: 'holdem', namn: 'Texas Hold’em', vilka: '2–4 spelare', sida: 'kort', oppna: visaStart, sparat: 'spel', fortsatt: () => $('fortsatt').click() }
+  { id: 'holdem', namn: 'Texas Hold’em', vilka: '2–4 spelare', sida: 'kort', oppna: visaStart, sparat: 'spel', fortsatt: () => $('fortsatt').click() },
+  { id: 'klondike', namn: 'Klondike', vilka: '1 spelare', sida: 'kort', oppna: klondike.visaStart, sparat: 'klondike', fortsatt: klondike.fortsatt },
+  { id: 'mahjong', namn: 'Mahjong', vilka: '1 spelare', sida: 'brad', oppna: mahjong.visaStart, sparat: 'mahjong', fortsatt: mahjong.fortsatt }
 ];
 const SIDOR = [['kort', 'Kortspel'], ['brad', 'Brädspel']].filter(([id]) => SPEL.some(s => s.sida === id));
 

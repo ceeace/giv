@@ -1,17 +1,33 @@
 # Giv
 
-Texas hold'em för telefonen där hjälpen anpassar sig efter spelarnas nivå. Spela mot en till tre AI-motståndare, även utan internet.
+Kortspel och brädspel för telefonen där hjälpen anpassar sig efter spelarens nivå. Fungerar utan internet.
 
-- `motor.js` – reglerna: kort, satsningar, sidopotter, vem som vinner
-- `ai.js` – vinstchans, AI:ns drag och det rekommenderade draget
-- `tips.js` – hjälpen på fyra nivåer, varningar och genomgång
-- `intro.js` – introduktionen: två guidade givar
-- `grunder.js` – hjälpavsnittet Så spelar du
-- `spel.js`, `index.html`, `spel.css` – bordet
+**Gemensamt**
+
+- `app.js` – spelväljaren
+- `gemensamt.js` – kort, ansikten, minne och byte av skärm
+- `bilder.js`, `brickor.js` – ritade kort, bord och mahjongbrickor
+- `solo.js` – klocka, regelruta och slutskärm för patienserna
+- `index.html`, `spel.css`, `sw.js`
+
+**Texas Hold'em** (mot AI eller vänner)
+
+- `motor.js` – reglerna, `ai.js` – AI:n och det rekommenderade draget, `tips.js` – hjälpen
+- `intro.js` – två guidade givar, `grunder.js` – Så spelar du
+- `holdem.js` – bordet
 - `nat.js` – spel med vänner via internet, krypterat i telefonen
 - `server/` – liten Cloudflare Worker som skickar de krypterade meddelandena vidare
 - `koppling/` – test för att koppla ihop två enheter direkt, utan konto och server
-- `test/motor.mjs` – kör med `node test/motor.mjs`
+
+**Klondike**
+
+- `klondike.js` – reglerna och förslagen, `givar.js` – givar som går att lösa, `klondike-bord.js` – bordet
+
+**Mahjong** (patiens, para ihop lika brickor)
+
+- `mahjong.js` – brädena och reglerna, `mahjong-bord.js` – bordet
+
+Testerna körs med `node test/motor.mjs` och `node test/patiens.mjs`. Nya filer ska också in i listan i `sw.js`.
 
 Inget byggsteg. Starta lokalt med `python3 -m http.server` och öppna `http://localhost:8000`.
 

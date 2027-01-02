@@ -191,3 +191,54 @@ dialog[open]{animation:upp .3s both}
 .valbord b{display:block;margin-top:8px;font-size:21px;line-height:1.2}.valbord small{display:block;font-size:16px;color:var(--dov)}
 .valprickar{display:flex;justify-content:center;gap:9px}.valprickar i{width:10px;height:10px;border-radius:50%;background:var(--linje)}.valprickar i.pa{background:var(--ljus)}
 #valj .knappar{margin-top:0}
+
+/* patienserna */
+.solostart{gap:14px}.solostart>.tillbaka,#klart>.tillbaka{position:relative;z-index:2;align-self:flex-start}
+.startbord.lag{top:-430px;height:calc(430px + clamp(120px,23dvh,210px))}
+.startbild{position:absolute;left:50%;bottom:4px;width:min(300px,76vw);transform:translateX(-50%);height:clamp(104px,20dvh,186px)}
+.startbild svg{width:100%;height:100%;display:block;font-family:"Familjen Grotesk",system-ui,sans-serif}
+.solotext{margin-top:calc(clamp(120px,23dvh,210px) - 62px)}
+.solostart .val span{min-height:44px}.solostart legend{padding-bottom:7px}.solostart .knappar{gap:8px}.solostart .knappar .knapp{min-height:54px}
+.solo{height:100dvh;min-height:480px;padding:calc(env(safe-area-inset-top) + 8px) 0 0;gap:8px;overflow:hidden;touch-action:none}
+.solo header{padding:0 12px;flex:none}.solo header span{font-size:16px;white-space:pre;font-variant-numeric:tabular-nums}
+.solo footer{margin:0;padding:10px 12px calc(env(safe-area-inset-bottom) + 14px);flex:none}
+.solo .drag{min-height:60px}.solo .drag button{height:60px}.solo .drag b{font-size:18px}
+
+.solobord{position:relative;flex:1;min-height:0;background:var(--filt);border:solid var(--tra);border-width:10px 0;overflow:hidden}
+.solotips{position:absolute;left:12px;right:12px;bottom:10px;width:auto;border-radius:18px;z-index:400;transform-origin:50% 100%}.solotips::after{display:none}
+.solotips h1{font-size:21px}
+#klondikePlatser>*{position:absolute;left:0;top:0;width:var(--w);height:var(--h);border:2px solid var(--linje);border-radius:calc(var(--h)*.09);background:none;display:flex;align-items:center;justify-content:center;padding:0}
+#klondikePlatser svg{width:46%;fill:#7FBFA0}
+#klondikeHog.vand::before{content:"";width:44%;aspect-ratio:1;border:4px solid var(--ljus);border-right-color:transparent;border-radius:50%;rotate:-45deg}
+#klondikePlatser .lys{border:4px solid var(--ljus)}
+#klondikeAntal{position:absolute;left:0;top:0;width:var(--w);text-align:center;font-size:min(14px,calc(var(--w)*.31));color:var(--dov);white-space:nowrap}
+.pk{width:var(--w);touch-action:none;box-shadow:0 0 0 1px rgba(14,47,34,.3)}
+#klondikeBord .pk{position:absolute;left:0;top:0;transition:transform .2s ease-out;cursor:pointer}
+#klondikeBord.delar .pk{transition:transform .35s var(--d) ease-out}
+.pk.dras{transition:none!important;box-shadow:0 8px 14px rgba(0,0,0,.4)}
+.pk b{position:absolute;left:7%;top:4%;font-size:calc(var(--h)*.3);line-height:1;letter-spacing:-.06em}
+.pk>svg:not(.baksida){position:absolute;right:9%;bottom:7%;width:54%}
+.pk>svg.mini:not(.baksida){right:7%;top:7%;bottom:auto;width:30%}
+.pk .baksida{display:none;position:absolute;inset:0;width:100%;height:100%}
+.pk.ned .baksida{display:block}.pk.ned b,.pk.ned>svg:not(.baksida){display:none}
+.pk.lys{box-shadow:0 0 0 4px var(--ljus)}
+.skaka{animation:skaka .3s}
+@keyframes skaka{25%{translate:-5px}75%{translate:5px}}
+.bricka{position:absolute;width:var(--b);height:calc(var(--b)*1.33);padding:0;border-radius:calc(var(--b)*.13);background:#FFFDF4;box-shadow:inset 0 0 0 1px #B9B08F,calc(var(--b)*.07) calc(var(--b)*.09) 0 #3C8F68,calc(var(--b)*.09) calc(var(--b)*.11) 0 #0E2F22;transition:opacity .25s,scale .25s}
+.bricka svg{display:block;width:100%;height:100%;font-family:"Familjen Grotesk",system-ui,sans-serif}
+.bricka.z0{background:#E8E4D6}.bricka.z1{background:#F5F1E4}
+.bricka.z1,.bricka.z2,.bricka.z3{filter:drop-shadow(calc(var(--b)*.09) calc(var(--b)*.11) 2px rgba(4,18,12,.45))}
+.bricka.mork::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(20,40,32,.46)}
+.bricka.vald::after{content:"";position:absolute;inset:-3px;border-radius:calc(var(--b)*.17);border:5px solid #E58A1F;background:none}
+.bricka.vald{z-index:5}
+.bricka.borta{opacity:0;scale:1.25;pointer-events:none}
+.parnu{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font-size:18px}
+#klart .startbord{top:-330px;height:calc(330px + 33dvh)}
+.klartbild{position:relative;height:calc(33dvh - 84px);margin:-8px 0 20px;--h:clamp(64px,11dvh,104px);--w:calc(var(--h)*.71);--b:clamp(44px,7.4dvh,72px)}
+.klartbild .pk,.klartbild .bricka{position:absolute;animation:pop .3s var(--d) both}
+#klart .knappar{margin-top:auto}#klartText{font-size:18px}#klart .lart{margin:0 0 12px;padding:14px 18px}#klart .lart p{margin-bottom:0}
+#reglerText ol{padding-left:24px;margin:0 0 12px;line-height:1.4}#reglerText li{margin-bottom:9px;padding-left:4px}#reglerText li::marker{color:var(--ljus);font-weight:700}
+.regelbild{margin:0 0 16px;background:var(--filt);border-radius:18px;height:150px;padding:4px}.regelbild svg{display:block;width:100%;height:100%;font-family:"Familjen Grotesk",system-ui,sans-serif}
+#valfragaSvar{display:flex;flex-direction:column}
+@media (max-height:740px){.solostart{gap:10px}.startbord.lag{height:calc(430px + 84px)}.startbild{height:72px;bottom:2px}.solotext{margin-top:26px}.solostart .val span{min-height:40px;font-size:17px}.solostart .spelnamn{font-size:34px}}
+@media (min-height:950px) and (min-width:600px){.solo{max-width:760px}.solotips{left:60px;right:60px}}

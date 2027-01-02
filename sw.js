@@ -1,6 +1,6 @@
 // Sparar sidan i enheten så att den fungerar utan internet. Nätet först, annars kopian.
-const CACHE = 'giv-spel-6';
-const FILER = ['./', 'index.html', 'spel.css', 'app.js', 'gemensamt.js', 'bilder.js', 'holdem.js', 'motor.js', 'ai.js', 'tips.js', 'intro.js', 'grunder.js', 'nat.js', 'koppling/', 'koppling/index.html', 'koppling/stil.css', 'koppling/app.js', 'koppling/koppling.js', 'lib/qrcode.js', 'lib/jsqr.js', 'manifest.webmanifest', 'icons/180.png', 'icons/512.png', 'fonts/familjen-grotesk-latin-wght-normal.woff2'];
+const CACHE = 'giv-spel-7';
+const FILER = ['./', 'index.html', 'spel.css', 'app.js', 'gemensamt.js', 'bilder.js', 'holdem.js', 'solo.js', 'klondike.js', 'klondike-bord.js', 'givar.js', 'mahjong.js', 'mahjong-bord.js', 'brickor.js', 'motor.js', 'ai.js', 'tips.js', 'intro.js', 'grunder.js', 'nat.js', 'koppling/', 'koppling/index.html', 'koppling/stil.css', 'koppling/app.js', 'koppling/koppling.js', 'lib/qrcode.js', 'lib/jsqr.js', 'manifest.webmanifest', 'icons/180.png', 'icons/512.png', 'fonts/familjen-grotesk-latin-wght-normal.woff2'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILER)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
