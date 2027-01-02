@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Giv – poker</title>
-<meta name="description" content="Poker där hjälpen anpassar sig, så att alla runt bordet har en chans.">
+<title>Giv</title>
+<meta name="description" content="Kortspel och brädspel där hjälpen anpassar sig efter din nivå.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Giv – kom och spela poker">
 <meta property="og:description" content="Hjälpen anpassar sig efter din nivå. Inget konto behövs.">
@@ -17,13 +17,25 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
 <link rel="icon" href="icons/180.png">
-<link rel="stylesheet" href="spel.css">
+<link rel="stylesheet" href="spel.css?v=6">
 </head>
 <body>
-<main id="start" class="vy">
+<main id="valj" class="vy">
+  <h1 class="logo">Giv</h1>
+  <div class="valflikar" id="valFlikar"></div>
+  <div class="valrulle" id="valRulle"></div>
+  <div class="valprickar" id="valPrickar" aria-hidden="true"></div>
+  <div class="knappar">
+    <button class="knapp" id="valFortsatt" hidden></button>
+    <button class="lank" id="valKod">Jag har fått en kod</button>
+  </div>
+</main>
+
+<main id="start" class="vy" hidden>
   <div class="startbord" aria-hidden="true"><div id="solfjader"></div></div>
+  <button class="rund tillbaka" data-till="valj" aria-label="Till alla spel"></button>
   <div class="startText">
-    <h1 class="logo">Giv</h1>
+    <h1 class="spelnamn">Texas Hold’em</h1>
     <p id="startText" role="status">Poker där hjälpen anpassar sig, så att alla runt bordet har en chans.</p>
   </div>
   <div class="knappar">
@@ -92,6 +104,6 @@
 <dialog id="kodRuta"><form class="ruta" id="kodForm"><h2>Skriv koden</h2><label class="falt">Inbjudningskod<input id="kodFalt" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-describedby="kodFel" enterkeyhint="go"></label><p id="kodFel" role="alert"></p><button class="knapp mork">Gå med</button><button type="button" class="knapp ljus" data-stang>Avbryt</button></form></dialog>
 <dialog id="varning"><div class="ruta"><h2>Är du säker?</h2><p id="varningText"></p><button class="knapp mork" id="angra">Ändra mig</button><button class="knapp ljus" id="anda"></button></div></dialog>
 <script src="lib/qrcode.js"></script>
-<script type="module" src="spel.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

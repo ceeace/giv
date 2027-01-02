@@ -35,7 +35,7 @@ h2,.h2{margin:0;font-size:20px;font-weight:700}
 .startbord{position:absolute;left:50%;top:-250px;width:640px;height:min(590px,calc(250px + 40dvh));margin-left:-320px;border-radius:320px;background:var(--filt);border:14px solid var(--tra)}
 #solfjader{position:absolute;left:50%;bottom:9%;--h:clamp(104px,17dvh,146px);height:var(--h)}
 #solfjader .kort{position:absolute;left:calc(var(--h)*-.355);transform-origin:50% 210%;transform:rotate(var(--v));animation:fall .6s var(--d) both}
-.startText{margin-top:calc(40dvh + 8px)}.startText p{font-size:19px}
+.startText{margin-top:calc(40dvh - 52px)}.startText p{font-size:19px}
 .logo{font-size:clamp(56px,9dvh,76px);line-height:1;color:var(--ljus)}
 
 /* nivå */
@@ -171,3 +171,23 @@ dialog[open]{animation:upp .3s both}
 .kortrad{display:flex;align-items:center;gap:10px;margin-bottom:12px}.kortrad span{width:74px;flex:none;font-weight:600;font-size:15px}.kortrad div{display:flex;gap:7px}
 .kapitel .kort.lys{box-shadow:0 0 0 3px var(--ljus)}.kapitel .lank{padding:0;color:#fff}
 @media (max-width:360px){.kapitel figure{--h:50px}.kortrad span{width:60px}}
+
+/* spelväljaren */
+#start>.tillbaka{position:relative;z-index:2;align-self:flex-start}
+.spelnamn{margin:0;font-size:min(44px,11.4vw);line-height:1;color:var(--ljus);letter-spacing:-.01em;white-space:nowrap}
+#valj{gap:14px;height:100dvh;min-height:520px}
+.valflikar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.valflikar button{min-height:46px;border-radius:14px;background:var(--panel);font-size:19px;font-weight:700}
+.valflikar [aria-pressed=true]{background:#fff;color:var(--natt)}
+.valrulle{display:flex;flex:1;min-height:0;margin:0 -20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.valrulle::-webkit-scrollbar{display:none}
+.valsida{flex:none;width:100%;padding:4px 20px;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:1fr 1fr;gap:16px 10px;align-content:start;overflow-y:auto}
+.valsida.v-brad{grid-template-columns:1fr}
+.valbord{background:none;padding:0;text-align:center;display:block;min-width:0}
+.valbord:active .valfilt{transform:scale(.97)}
+.valfilt{display:block;height:clamp(120px,21.5dvh,230px);border:9px solid var(--tra);border-radius:80px;background:var(--filt);overflow:hidden;transition:transform .1s}
+.v-brad .valfilt{border-radius:18px}
+.valfilt svg{display:block;width:100%;height:100%;font-family:"Familjen Grotesk",system-ui,sans-serif}
+.valbord b{display:block;margin-top:8px;font-size:21px;line-height:1.2}.valbord small{display:block;font-size:16px;color:var(--dov)}
+.valprickar{display:flex;justify-content:center;gap:9px}.valprickar i{width:10px;height:10px;border-radius:50%;background:var(--linje)}.valprickar i.pa{background:var(--ljus)}
+#valj .knappar{margin-top:0}
