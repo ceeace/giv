@@ -12,7 +12,7 @@ import { gaMedKod } from './holdem.js';
 
 const SPEL = new Map();
 export const registrera = s => SPEL.set(s.id, s);
-const val = Object.assign({ jag: 0, ai: 1, antal: 1, fyll: 0 }, minne.las('sall-val', {}));
+const val = Object.assign({ jag: 0, ai: 2, antal: 1, fyll: 0 }, minne.las('sall-val', {}));
 const sparaVal = () => minne.spara('sall-val', val);
 const DYGN = 864e5, sov = ms => new Promise(r => setTimeout(r, ms));
 let S = null, p = null, korning = 0;
@@ -35,7 +35,7 @@ function ritaVal() {
   valgrupp($('sallJag'), 'sallJag', niv, val.jag, satt('jag'));
   valgrupp($('sallAi'), 'sallAi', niv, val.ai, satt('ai'));
   valgrupp($('sallAntal'), 'sallAntal', [[1, '1'], [2, '2'], [3, '3']], val.antal, satt('antal'));
-  [$('sallHjalpRubrik').textContent, $('sallHjalp').textContent] = { ...HJALPTEXT, full: [HJALPTEXT.full[0], 'Giv visar ett bra drag och förklarar varför det är bra.'] }[hjalplage(val.jag, val.ai)];
+  [$('sallHjalpRubrik').textContent, $('sallHjalp').textContent] = { ...HJALPTEXT, full: [HJALPTEXT.full[0], 'Giv visar ett bra drag och förklarar varför det är bra.'], viktigt: [HJALPTEXT.viktigt[0], 'Giv ger ett tips när valet spelar stor roll. Annars väljer du själv.'], regler: [HJALPTEXT.regler[0], 'Du ser vad som gäller just nu, men väljer själv. Tryck på frågetecknet för ett tips.'] }[hjalplage(val.jag, val.ai)];
 }
 $('sallMotAi').addEventListener('click', () => {
   const antal = S.max < 3 ? 1 : val.antal;
