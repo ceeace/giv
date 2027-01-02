@@ -6,6 +6,7 @@ Texas hold'em för telefonen där hjälpen anpassar sig efter spelarnas nivå. S
 - `ai.js` – vinstchans, AI:ns drag och det rekommenderade draget
 - `tips.js` – hjälpen på fyra nivåer, varningar och genomgång
 - `intro.js` – introduktionen: två guidade givar
+- `grunder.js` – hjälpavsnittet Så spelar du
 - `spel.js`, `index.html`, `spel.css` – bordet
 - `nat.js` – spel med vänner via internet, krypterat i telefonen
 - `server/` – liten Cloudflare Worker som skickar de krypterade meddelandena vidare

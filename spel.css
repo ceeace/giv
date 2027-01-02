@@ -154,3 +154,20 @@ dialog[open]{animation:upp .3s both}
 .sittplats{display:flex;align-items:center;gap:12px;min-height:58px}.sittplats .ansikte{width:46px;height:46px}.sittplats b{display:block;line-height:1.2}.sittplats span{color:var(--dov);font-size:15px}.sittplats.borta{opacity:.5}
 .bjudkod{align-self:center;font-size:25px;font-weight:700;letter-spacing:.04em;color:var(--ljus);-webkit-user-select:all;user-select:all}
 #kodFalt{letter-spacing:.06em;text-transform:uppercase}#kodFel:empty{display:none}
+
+/* hjälp */
+.hjalpval{display:flex;flex-direction:column;gap:10px;margin-top:4px}.hjalpval small{display:block;font-size:15px;font-weight:400;line-height:1.25}
+#grunder .ark{height:92dvh}#grunder .stang{position:sticky;top:0;align-self:flex-end;right:auto;margin-bottom:-56px;z-index:2}
+#grunderTur{position:sticky;bottom:0;margin-top:auto;flex:none}
+.kapitel{border-top:1px solid var(--panel)}.kapitel:last-child{border-bottom:1px solid var(--panel)}
+.kapitel summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:8px 2px;font-size:19px;font-weight:700;line-height:1.2;cursor:pointer;list-style:none}
+.kapitel summary::-webkit-details-marker{display:none}
+.kapitel summary::after{content:"";flex:none;width:10px;height:10px;margin-right:6px;border:solid var(--ljus);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.kapitel[open] summary{color:var(--ljus)}.kapitel[open] summary::after{transform:rotate(-135deg)}
+.kapitel>div{padding:0 2px 18px;line-height:1.45}.kapitel p{margin:0 0 12px}
+.kapitel ol{margin:0 0 12px;padding-left:24px}.kapitel li{margin-bottom:8px;padding-left:4px}.kapitel li::marker{color:var(--ljus);font-weight:700}
+.kapitel dl{margin:0 0 12px}.kapitel dt{font-weight:700;color:var(--ljus)}.kapitel dd{margin:0 0 10px}
+.kapitel figure{margin:4px 0 14px;background:var(--filt);border-radius:18px;padding:14px;--h:58px}
+.kortrad{display:flex;align-items:center;gap:10px;margin-bottom:12px}.kortrad span{width:74px;flex:none;font-weight:600;font-size:15px}.kortrad div{display:flex;gap:7px}
+.kapitel .kort.lys{box-shadow:0 0 0 3px var(--ljus)}.kapitel .lank{padding:0;color:#fff}
+@media (max-width:360px){.kapitel figure{--h:50px}.kortrad span{width:60px}}

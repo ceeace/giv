@@ -32,6 +32,7 @@
     <button class="knapp" id="motAi">Spela mot AI</button>
     <button class="lank" id="nyVan" hidden>Skapa ett nytt bord</button>
     <button class="lank" id="spelaIntro"></button>
+    <button class="lank" id="visaGrunder">Så spelar du</button>
     <button class="lank" id="larDig">Se pokerhänderna</button>
     <a class="lank" href="koppling/">Testa kopplingen mellan två enheter</a>
   </div>
@@ -68,7 +69,7 @@
 
 <main id="bord" class="vy" hidden>
   <div class="duk" aria-hidden="true"></div>
-  <header><button class="rund tillbaka" data-till="start" aria-label="Lämna bordet"></button><span id="morkar">Mörkar 10 och 20</span><button class="rund fraga" id="fraga" aria-label="Visa eller dölj tips">?</button></header>
+  <header><button class="rund tillbaka" data-till="start" aria-label="Lämna bordet"></button><span id="morkar">Mörkar 10 och 20</span><button class="rund fraga" id="fraga" aria-label="Hjälp">?</button></header>
   <section id="motspelare" aria-label="Motståndare"></section>
   <div class="pott" id="pott"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#C2392B"/><circle cx="13" cy="13" r="10.500" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="5.500 5.500"/><circle cx="13" cy="13" r="7" fill="#C2392B"/></svg><b id="pottTal">0</b><span>i potten</span></div>
   <section class="gemensamma" id="gemensamma" aria-label="Kort på bordet"></section>
@@ -86,6 +87,8 @@
 
 <dialog id="lista"><div class="ark"><button class="rund stang" aria-label="Stäng" data-stang></button><h1>Vad slår vad?</h1><p>Starkast överst. Varje hand slår alla under sig.</p><div id="listan"></div></div></dialog>
 <dialog id="genomgang"><div class="ark"><button class="rund stang" aria-label="Stäng" data-stang></button><div id="genomgangen"></div><div class="knappar"><button class="knapp" id="nyFranGenomgang">Ny giv</button></div></div></dialog>
+<dialog id="hjalpmeny"><div class="ark"><button class="rund stang" aria-label="Stäng" data-stang></button><h1>Hjälp</h1><div class="hjalpval" id="hjalpval"></div></div></dialog>
+<dialog id="grunder"><div class="ark"><button class="rund stang" aria-label="Stäng" data-stang></button><h1>Så spelar du</h1><p>Tryck på det du undrar över. Under spelet når du sidan via frågetecknet.</p><div id="kapitlen"></div><button class="knapp" id="grunderTur" hidden>Det är din tur, till bordet</button></div></dialog>
 <dialog id="kodRuta"><form class="ruta" id="kodForm"><h2>Skriv koden</h2><label class="falt">Inbjudningskod<input id="kodFalt" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-describedby="kodFel" enterkeyhint="go"></label><p id="kodFel" role="alert"></p><button class="knapp mork">Gå med</button><button type="button" class="knapp ljus" data-stang>Avbryt</button></form></dialog>
 <dialog id="varning"><div class="ruta"><h2>Är du säker?</h2><p id="varningText"></p><button class="knapp mork" id="angra">Ändra mig</button><button class="knapp ljus" id="anda"></button></div></dialog>
 <script src="lib/qrcode.js"></script>

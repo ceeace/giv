@@ -1,5 +1,6 @@
 import { TECKEN, FARGER, ENTAL, nyttBord, nyGiv, agera, fortsatt, mojligt, pott, beskriv, valor, farg } from './motor.js';
 import { NIVAER, vy, rad, valj } from './ai.js';
+import { KAPITEL } from './grunder.js';
 import { GIVAR, Guide } from './intro.js';
 import { SERVER, Kanal, nyttRum, nyToken, lank, lasLank, lasKod, visaKod } from './nat.js';
 import { hjalplage, HJALPTEXT, tips, gallerDet, misstag, bedom, genomgang, lage, tal, verb } from './tips.js';
@@ -352,6 +353,7 @@ function minTur() {
     };
     const visaTips = forslag => { const t = tips(v, rek, inst.jag, forslag); ritaTips(t); ritaDrag(v, t.rek, forsok); };
     vantar = { visaTips, v, forsok };
+    turNotis();
     ritaDrag(v, null, forsok);
     if (auto) visaTips(hjalp !== 'regler');
   });
@@ -404,12 +406,70 @@ function saker(text, gorText) {
     d.showModal();
   });
 }
+// Frågetecknet: tips för den här turen, förklaringar och listan över händer.
 $('fraga').addEventListener('click', () => {
-  if (b.fas === 'agera' && b.tur === 0 && vantar) {
-    if ($('tips').firstChild) { tomt(); ritaDrag(vantar.v, null, vantar.forsok); visarTips = false; }
-    else { visarTips = true; vantar.visaTips(true); }
-  } else visaLista();
+  const minTur = b.fas === 'agera' && b.tur === 0 && vantar, d = $('hjalpmeny');
+  const val = (text, under, gor, klass = 'svag') => {
+    const k = el('button', 'knapp ' + klass, text);
+    if (under) k.append(el('small', '', under));
+    k.addEventListener('click', () => { d.close(); gor(); });
+    return k;
+  };
+  const ut = [];
+  if (minTur) ut.push($('tips').firstChild
+    ? val('Dölj tipsen', 'de kommer tillbaka när du trycker här igen', () => { if (!vantar) return; tomt(); ritaDrag(vantar.v, null, vantar.forsok); visarTips = false; })
+    : val('Visa tips för det här draget', '', () => { visarTips = true; vantar?.visaTips(true); }, ''));
+  const [text, kapitel] = minTur ? (vantar.v.attSyna ? ['Är det värt att syna?', 'pris'] : ['Vad kan jag göra nu?', 'val'])
+    : b.fas === 'klar' ? (b.resultat.visning ? ['Varför vann den handen?', 'vinner'] : ['Varför tog given slut?', 'rundor']) : ['Vad händer nu?', 'rundor'];
+  ut.push(val(text, '', () => visaGrunder(kapitel)), val('Så spelar du', 'grunderna, fråga för fråga', () => visaGrunder()), val('Vad slår vad?', 'pokerhänderna i ordning', visaLista));
+  $('hjalpval').replaceChildren(...ut);
+  d.showModal();
 });
+
+// --- Så spelar du ------------------------------------------------------------------
+const lasKort = t => t.split(' ').map(x => TECKEN.indexOf(x.slice(0, -1)) * 4 + 'shrk'.indexOf(x.at(-1)));
+function ritaGrunder() {
+  $('kapitlen').replaceChildren(...KAPITEL.map(k => {
+    const d = el('details', 'kapitel'), rubrik = el('summary', '', k.fraga), ruta = el('div');
+    d.id = 'kap-' + k.id;
+    for (const x of k.innehall) {
+      if (x.text) ruta.append(el('p', '', x.text));
+      if (x.steg) { const o = el('ol'); o.append(...x.steg.map(t => el('li', '', t))); ruta.append(o); }
+      if (x.ord) { const l = el('dl'); for (const [a, t] of x.ord) l.append(el('dt', '', a), el('dd', '', t)); ruta.append(l); }
+      if (x.kort) {
+        const f = el('figure');
+        for (const [namn, alla, lysta] of x.kort) {
+          const rad = el('div', 'kortrad'), ja = lasKort(lysta), h = el('div');
+          h.append(...lasKort(alla).map(c => kort(c, 'liten ' + (ja.includes(c) ? 'lys' : 'blek'))));
+          rad.append(el('span', '', namn), h); f.append(rad);
+        }
+        f.append(el('figcaption', '', x.under)); ruta.append(f);
+      }
+    }
+    if (k.lista) { const l = el('button', 'lank', 'Se alla händer i ordning'); l.addEventListener('click', visaLista); ruta.append(l); }
+    d.append(rubrik, ruta);
+    // Ett kapitel i taget, så att man inte tappar bort sig.
+    d.addEventListener('toggle', () => { 
+      if (!d.open) return;
+      for (const a of $('kapitlen').children) if (a !== d) a.open = false;
+      const ark = $('grunder').firstElementChild;
+      if (d.getBoundingClientRect().top < ark.getBoundingClientRect().top) ark.scrollTop = d.offsetTop - 12;
+    });
+    return d;
+  }));
+}
+function visaGrunder(id) {
+  if (!$('kapitlen').children.length) ritaGrunder();
+  for (const d of $('kapitlen').children) d.open = d.id === 'kap-' + id;
+  turNotis();
+  $('grunder').showModal();
+  const ark = $('grunder').firstElementChild, mal = id && $('kap-' + id);
+  ark.scrollTop = mal ? mal.offsetTop - 12 : 0;
+}
+// Den som läser medan de andra spelar får veta när det är dags.
+function turNotis() { $('grunderTur').hidden = $('bord').hidden || !vantar; }
+$('grunderTur').addEventListener('click', () => $('grunder').close());
+$('visaGrunder').addEventListener('click', () => visaGrunder());
 
 // --- Efter given ----------------------------------------------------------------
 function slut() {
