@@ -242,3 +242,53 @@ dialog[open]{animation:upp .3s both}
 #valfragaSvar{display:flex;flex-direction:column}
 @media (max-height:740px){.solostart{gap:10px}.startbord.lag{height:calc(430px + 84px)}.startbild{height:72px;bottom:2px}.solotext{margin-top:26px}.solostart .val span{min-height:40px;font-size:17px}.solostart .spelnamn{font-size:34px}}
 @media (min-height:950px) and (min-width:600px){.solo{max-width:760px}.solotips{left:60px;right:60px}}
+
+/* spel mot AI och vänner */
+#sallStart .knappar{margin-top:auto}.lankrad{display:flex;justify-content:space-evenly}
+#kortbord .duk{left:-76px;right:-76px;top:calc(env(safe-area-inset-top) + 176px);bottom:calc(env(safe-area-inset-bottom) + 200px)}
+#kortbord>*:not(.duk){position:relative}
+#kortbord{gap:0}
+.kbmot{display:flex;justify-content:space-evenly;padding:6px 8px 0;min-height:134px;flex:none}
+.kbkort{display:flex;margin-left:6px;--h:37px}.kbkort>*+*{margin-left:-16px}
+.kbmot.n4 .ansikte{width:42px;height:42px}.kbmot.n4 .kbkort{--h:31px;margin-left:3px}.kbmot.n4 .kbkort>*+*{margin-left:-17px}.kbmot.n4 .bubbla{font-size:14px;padding:4px 8px}.kbmot.n4 .namn{font-size:16px}
+.kbyta{flex:1;min-height:0;display:flex;flex-direction:column;padding:clamp(8px,2.6dvh,34px) 14px 6px}
+#kbMitt{display:flex;justify-content:center;gap:20px;--h:clamp(78px,13.6dvh,150px);--w:calc(var(--h)*.71)}
+#kbMitt .pk{position:relative}#kbMitt span{display:block;text-align:center;font-size:16px;margin-top:6px}
+.kblek{background:none;padding:0}.kblek .baksida{filter:drop-shadow(4px -4px 0 #fff)}.kblek:disabled{cursor:default}
+.kbtopp{position:relative}.kbfarg{display:flex!important;align-items:center;justify-content:center;gap:5px;background:#fff;color:var(--natt);border-radius:12px;padding:3px 9px;margin-left:-14px!important;margin-right:-14px}.kbfarg svg{width:18px}
+.kbtext{display:flex;align-items:center;gap:16px;font-size:18px;line-height:1.35;--h:clamp(70px,10.5dvh,110px)}.kbtext b{display:block}
+.kbstick{--h:clamp(74px,12.6dvh,140px);--w:calc(var(--h)*.71)}.kbplats{width:var(--w);height:var(--h);border:2px solid #7FBFA0;border-radius:calc(var(--h)*.09)}
+#kortbord[data-spel=chicago] #kbMitt{gap:12px}.kbstick.vann .pk{box-shadow:0 0 0 4px var(--ljus)}
+#kbTips{margin-top:auto;padding:6px 0 10px;z-index:3}#kbTips .tip::after{display:none}#kbTips .tip{border-radius:18px}
+#kbHand{flex:none;height:clamp(118px,21.5dvh,210px)}
+.kbk{position:absolute;top:24px;padding:0;background:none;transform-origin:50% 120%;transition:translate .15s}
+.kbk .pk{position:relative}.kbk.nej .pk::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(14,47,34,.36)}
+.pk.in{animation:lyft .35s both}.pk.ner{animation:delas .35s both}.pk.upp{animation:uppat .3s both}
+@keyframes uppat{from{transform:translateY(170px)}}
+#kortbord footer,#brade footer{padding-top:8px}#kbRad{font-size:16px}
+#fargVal{display:grid;grid-template-columns:1fr 1fr;gap:12px}#fargVal button{min-height:108px;border-radius:20px;background:#fff;color:var(--natt);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}#fargVal svg{width:42px}#fargVal b{font-size:18px}#fargVal small{font-size:15px}#fargVal .bast{box-shadow:0 0 0 5px var(--filt)}
+.kbkvar{display:flex;align-items:center;gap:12px;margin-bottom:16px}.kbkvar .ansikte,.kbtavla .ansikte{width:46px;height:46px}.kbkvar b{display:block;font-size:18px;line-height:1.2}.kbkvar span{color:var(--dov);font-size:16px}
+.kbrest{display:flex;margin-left:auto;--h:62px;--w:44px}.kbrest .pk{position:relative}.kbrest .pk+.pk{margin-left:-20px}
+.kbrader{margin-bottom:18px}.kbrader div{display:flex;justify-content:space-between;align-items:center;min-height:38px;border-bottom:1px solid var(--panel);font-size:17px}
+.kbtavla{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}.kbtavla>div{display:flex;align-items:center;gap:12px}.kbtavla .ansikte>b{display:flex;width:100%;height:100%;align-items:center;justify-content:center;border-radius:50%;background:var(--ljus);color:var(--natt);font-size:17px}.kbtavla>div>b{width:42px;text-align:right;font-size:21px}
+.matare{flex:1;height:15px;border-radius:8px;background:var(--panel);overflow:hidden}.matare i{display:block;height:100%;border-radius:8px;background:#7FBFA0}.du .matare i{background:var(--ljus)}
+.vantar{text-align:center;color:var(--dov);font-size:18px;margin:0 0 20px}
+.brmot{display:flex;align-items:center;gap:10px}.brmot .ansikte{width:44px;height:44px}.brmot b{display:block;font-size:17px;line-height:1.2}.brmot b span{font-weight:500}.solo header .brmot b span,.solo header #brSkede{font-size:16px}#brSkede{display:block;color:var(--dov);min-height:20px;line-height:1.25}#brPoang{font-weight:700;color:var(--ljus)!important;font-size:19px!important}
+#brade{gap:6px;max-width:620px}
+.brram{flex:1;min-height:0;margin:0 10px;border:8px solid var(--tra);border-radius:16px;background:var(--filt);overflow:hidden}
+#brYta{position:relative;width:100%;height:100%}.brbild{position:absolute;inset:0;width:100%;height:100%}.brpil{pointer-events:none;z-index:4}
+.tbricka{position:absolute;width:var(--d);height:var(--d);border-radius:50%}.tbricka svg{display:block;width:100%;height:100%}
+.tbricka.vald{box-shadow:0 0 0 4px var(--ljus);z-index:2}.tbricka.kan{box-shadow:0 0 0 2.5px var(--ljus)}.tbricka.ny{box-shadow:0 0 0 4px var(--ljus);animation:pop .25s both}
+.brring{position:absolute;width:var(--d);height:var(--d);border-radius:50%;border:4px solid var(--ljus);background:rgba(255,217,160,.4);z-index:3}
+.brtryck{position:absolute;background:none;padding:0;z-index:5}
+.brtarn{position:absolute;left:10px;display:flex;align-items:center;gap:7px}.brtarn span{width:min(34px,7.6vw);display:block}.brtarn svg{display:block}.brtarn .av{opacity:.35}.brtarn.slas span{animation:slas .4s both}
+@keyframes slas{from{transform:translateX(-60px) rotate(-200deg);opacity:0}}
+.brkub,.brav{position:absolute;right:8px;border-radius:9px;background:#fff;color:var(--natt);font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;padding:0}.brkub.min{box-shadow:0 0 0 3px var(--ljus)}.brkub.hennes{box-shadow:0 0 0 3px #C2392B}
+.brav{z-index:6;background:var(--ljus);padding:0 14px;font-size:17px;box-shadow:0 0 0 3px var(--natt)}
+.brunder{flex:none;height:112px;padding:0 12px;position:relative}.brunder p#brAv{margin:0;text-align:center;font-size:16px;color:var(--dov);padding-top:4px}
+#brTips{position:absolute;left:12px;right:12px;bottom:0;z-index:5}#brTips .tip{border-radius:16px;padding:8px 14px 10px}#brTips .tip::after{display:none}#brTips h1{font-size:20px}#brTips .tip p{font-size:16px;line-height:1.28;margin-top:2px}
+.klartbild .tbricka{--d2:0;animation:pop .3s var(--d) both;width:clamp(36px,6.6dvh,58px);height:clamp(36px,6.6dvh,58px)}
+@media (max-height:740px){#kortbord .duk{top:calc(env(safe-area-inset-top) + 160px)}.kbmot{min-height:120px}.brunder{height:100px}#sallStart .knappar{margin-top:6px}}
+.val.fyra{grid-template-columns:repeat(4,1fr);gap:6px}.val.fyra span{font-size:min(16px,4vw)}
+@media (max-height:740px){.brunder:has(.tip) #brAv{visibility:hidden}}
+@media (max-height:620px){#kbMitt,.kbtext,.kbstick{--h:56px!important}#kbMitt span{margin-top:2px;font-size:14px}.kbyta{padding-top:4px}.kbmot{min-height:112px}#kortbord .duk{top:150px}#kbTips .tip{padding:7px 12px 8px}#kbTips h1{font-size:18px}#kbTips p{font-size:15px;line-height:1.25}}

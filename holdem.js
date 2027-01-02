@@ -580,9 +580,10 @@ $('kodFalt').addEventListener('input', e => {
 $('kodForm').addEventListener('submit', e => {
   e.preventDefault();
   // Den som klistrar in hela länken ska också komma rätt.
-  const text = $('kodFalt').value, rum = lasKod(text.split('#bord=').pop());
+  const text = $('kodFalt').value, rum = lasKod(text.split(/#\w+=/).pop());
   if (!rum) { $('kodFel').textContent = 'Koden ska ha tolv tecken, till exempel K7Q4-9XWM-2HTP.'; return; }
-  $('kodRuta').close(); visaVan(rum);
+  $('kodRuta').close();
+  dispatchEvent(new CustomEvent('giv-kod', { detail: rum }));
 });
 $('vanNamn').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 $('vanKlar').addEventListener('click', () => {
@@ -777,6 +778,8 @@ function nyNiva() {
 }
 
 // --- Gästen ---
+// Den som skrev en kod till ett pokerbord kommer hit från sallskap.js.
+export function gaMedKod(v, niva) { val.jag = niva; gaMed(v); }
 function gaMed(v) {
   korning++;
   net = { ...v, roll: 'gast', ko: [], tur: null, skickat: null };

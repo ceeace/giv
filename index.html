@@ -17,7 +17,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
 <link rel="icon" href="icons/180.png">
-<link rel="stylesheet" href="spel.css?v=7">
+<link rel="stylesheet" href="spel.css?v=8">
 </head>
 <body>
 <main id="valj" class="vy">
@@ -82,6 +82,52 @@
   <footer><div class="drag" id="mahjongKnappar"></div></footer>
 </main>
 
+<main id="sallStart" class="vy solostart" hidden>
+  <div class="startbord lag" aria-hidden="true"><div class="startbild" id="sallBild"></div></div>
+  <button class="rund tillbaka" data-till="valj" aria-label="Till alla spel"></button>
+  <div class="solotext"><h1 class="spelnamn" id="sallNamn"></h1><p id="sallText"></p></div>
+  <fieldset><legend class="h2">Hur van är du?</legend><div class="val fyra" id="sallJag"></div></fieldset>
+  <fieldset><legend class="h2">Hur bra ska AI:n vara?</legend><div class="val fyra" id="sallAi"></div></fieldset>
+  <fieldset id="sallAntalRuta"><legend class="h2">Antal motståndare</legend><div class="val tre" id="sallAntal"></div></fieldset>
+  <div role="status"><div class="hjalpRubrik" id="sallHjalpRubrik"></div><p id="sallHjalp"></p></div>
+  <div class="knappar"><button class="knapp" id="sallMotAi">Spela mot AI</button><button class="knapp svag" id="sallVanner"></button><button class="knapp svag" id="sallFortsatt" hidden>Fortsätt där du var</button><div class="lankrad"><button class="lank" id="sallNyttVan" hidden>Skapa ett nytt bord</button><button class="lank" id="sallRegler">Så spelar du</button></div></div>
+</main>
+
+<main id="sallVan" class="vy" hidden>
+  <button class="rund tillbaka" id="sallVanTillbaka" aria-label="Tillbaka"></button>
+  <div><h1 id="sallVanRubrik"></h1><p id="sallVanText"></p></div>
+  <label class="falt">Ditt namn<input id="sallVanNamn" maxlength="14" autocomplete="given-name" autocapitalize="words" enterkeyhint="done"></label>
+  <fieldset><legend class="h2">Hur van är du?</legend><div class="val" id="sallVanNiva"></div></fieldset>
+  <fieldset id="sallFyllRuta"><legend class="h2">Fyll på med AI-spelare</legend><div class="val tre" id="sallFyll"></div></fieldset>
+  <div class="knappar"><button class="knapp" id="sallVanKlar"></button></div>
+</main>
+
+<main id="sallLobby" class="vy" hidden>
+  <button class="rund tillbaka" data-sall aria-label="Lämna bordet"></button>
+  <div><h1 id="sallLobbyRubrik"></h1><p id="sallLobbyText" role="status"></p></div>
+  <div class="qr" id="sallQr"></div>
+  <div class="bjudkod" id="sallKod" aria-label="Inbjudningskod"></div>
+  <button class="knapp svag" id="sallDela">Skicka inbjudan</button>
+  <section><h2>Runt bordet</h2><div id="sallLista"></div></section>
+  <div class="knappar"><button class="knapp" id="sallStarta"></button></div>
+</main>
+
+<main id="kortbord" class="vy solo" hidden>
+  <div class="duk" aria-hidden="true"></div>
+  <header><button class="rund tillbaka" data-sall aria-label="Lämna bordet"></button><span id="kbInfo"></span><button class="rund fraga" id="kbHjalp" aria-label="Hjälp">?</button></header>
+  <section id="kbMot" aria-label="Motståndare"></section>
+  <section class="kbyta" aria-label="Bordet"><div id="kbMitt"></div><div id="kbTips" role="status"></div></section>
+  <section id="kbHand" aria-label="Dina kort"></section>
+  <footer><div class="rad" id="kbRad"><b></b><span></span></div><div class="drag" id="kbKnappar"></div></footer>
+</main>
+
+<main id="brade" class="vy solo" hidden>
+  <header><button class="rund tillbaka" data-sall aria-label="Lämna bordet"></button><div class="brmot"><div class="ansikte" id="brAnsikte"></div><div><b id="brNamn"></b><span id="brSkede" role="status"></span></div><span id="brPoang"></span></div><button class="rund fraga" id="brHjalp" aria-label="Hjälp">?</button></header>
+  <div class="brram"><div id="brYta"></div></div>
+  <div class="brunder"><p id="brAv"></p><div id="brTips" role="status"></div></div>
+  <footer><div class="drag" id="brKnappar"></div></footer>
+</main>
+
 <main id="klart" class="vy" hidden>
   <div class="startbord" aria-hidden="true"></div>
   <button class="rund tillbaka" data-till="valj" aria-label="Till alla spel"></button>
@@ -144,6 +190,7 @@
 <dialog id="grunder"><div class="ark"><button class="rund stang" aria-label="Stäng" data-stang></button><h1>Så spelar du</h1><p>Tryck på det du undrar över. Under spelet når du sidan via frågetecknet.</p><div id="kapitlen"></div><button class="knapp" id="grunderTur" hidden>Det är din tur, till bordet</button></div></dialog>
 <dialog id="kodRuta"><form class="ruta" id="kodForm"><h2>Skriv koden</h2><label class="falt">Inbjudningskod<input id="kodFalt" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-describedby="kodFel" enterkeyhint="go"></label><p id="kodFel" role="alert"></p><button class="knapp mork">Gå med</button><button type="button" class="knapp ljus" data-stang>Avbryt</button></form></dialog>
 <dialog id="regler"><div class="ark"><button class="rund stang" aria-label="Stäng" data-stang></button><h1 id="reglerRubrik"></h1><div id="reglerText"></div><button class="knapp" data-stang>Jag förstår</button></div></dialog>
+<dialog id="fargRuta"><div class="ruta"><h2>Vilken färg ska gälla?</h2><p id="fargText"></p><div id="fargVal"></div></div></dialog>
 <dialog id="valfraga"><div class="ruta"><h2 id="valfragaRubrik"></h2><p id="valfragaText"></p><div id="valfragaSvar"></div></div></dialog>
 <dialog id="varning"><div class="ruta"><h2>Är du säker?</h2><p id="varningText"></p><button class="knapp mork" id="angra">Ändra mig</button><button class="knapp ljus" id="anda"></button></div></dialog>
 <script src="lib/qrcode.js"></script>

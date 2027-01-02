@@ -38,10 +38,10 @@ export function regler(spel, namn, steg, tips, bild, efter) {
 export const harLast = spel => minne.las(spel + '-regler', false);
 
 // rutor: [[rubrik, text], …], knappar: [[text, vad som händer], …]
-export function slutskarm({ bild, rubrik, text, rutor, knappar }) {
+export function slutskarm({ bild, rubrik, text, rutor, knappar, extra = [] }) {
   $('klartBild').replaceChildren(...bild);
   $('klartRubrik').textContent = rubrik; $('klartText').textContent = text;
-  $('klartRutor').replaceChildren(...rutor.map(([r, t]) => { const d = el('section', 'lart'); d.append(el('h2', '', r), el('p', '', t)); return d; }));
+  $('klartRutor').replaceChildren(...extra, ...rutor.map(([r, t]) => { const d = el('section', 'lart'); d.append(el('h2', '', r), el('p', '', t)); return d; }));
   $('klartKnappar').replaceChildren(...knappar.map(([t, gor], i) => { const k = el('button', 'knapp' + (i ? ' svag' : ''), t); k.addEventListener('click', gor); return k; }));
   visa('klart');
 }

@@ -28,6 +28,12 @@ export function kort(k, klass = 'liten', vanta = 0) {
   e.dataset.k = k;
   return e;
 }
+// Kort där valören syns även när de ligger tätt.
+export function pkort(k) {
+  const e = kort(k, 'pk'), m = e.querySelector('svg').cloneNode(true);
+  m.classList.add('mini'); e.querySelector('b').after(m);
+  return e;
+}
 export const BAKSIDA = '<svg class="baksida" viewBox="0 0 48 68" aria-hidden="true"><rect width="48" height="68" rx="7" fill="#fff"/><rect x="3.5" y="3.5" width="41" height="61" rx="4.5" fill="#1F3F8F"/><g fill="#fff"><circle cx="24" cy="34" r="5"/><path d="M24 27c-7-5-7-13 0-18 7 5 7 13 0 18zM24 41c-7 5-7 13 0 18 7-5 7-13 0-18zM18 31C9 31 7 24 8 17c7 1 11 6 10 14zM30 31c9 0 11-7 10-14-7 1-11 6-10 14zM18 37c-9 0-11 7-10 14 7-1 11-6 10-14zM30 37c9 0 11 7 10 14-7-1-11-6-10-14z"/></g></svg>';
 export const ansikte = (bg, hud, har, troja, bak, fram) => `<svg viewBox="0 0 68 68" aria-hidden="true"><rect width="68" height="68" fill="${bg}"/>${bak ? `<path d="${bak}" fill="${har}"/>` : ''}<path d="M14 68c1-12 9-16 20-16s19 4 20 16z" fill="${troja}"/><rect x="28" y="42" width="12" height="14" rx="6" fill="${hud}"/><ellipse cx="34" cy="33" rx="13" ry="15" fill="${hud}"/><path d="${fram}" fill="${har}"/><circle cx="29" cy="34" r="1.8" fill="#12294A"/><circle cx="39" cy="34" r="1.8" fill="#12294A"/><path d="M30 41c2 2 6 2 8 0" stroke="#8A2A20" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 export const AI = [

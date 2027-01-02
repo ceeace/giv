@@ -3,12 +3,18 @@ import { $, el, minne, visa } from './gemensamt.js';
 import { BORD } from './bilder.js';
 import { start, visaStart } from './holdem.js';
 import * as klondike from './klondike-bord.js';
+import { oppna, fortsatt, franLank } from './sallskap.js';
+import './kortbord.js';
+import './brade.js';
 import * as mahjong from './mahjong-bord.js';
 
 // fortsatt: finns ett sparat spel att gå tillbaka till?
 const SPEL = [
   { id: 'holdem', namn: 'Texas Hold’em', vilka: '2–4 spelare', sida: 'kort', oppna: visaStart, sparat: 'spel', fortsatt: () => $('fortsatt').click() },
   { id: 'klondike', namn: 'Klondike', vilka: '1 spelare', sida: 'kort', oppna: klondike.visaStart, sparat: 'klondike', fortsatt: klondike.fortsatt },
+  { id: 'crazy', namn: 'Crazy Eights', vilka: '2–4 spelare', sida: 'kort', oppna: oppna('crazy'), sparat: 'crazy', fortsatt: () => fortsatt('crazy') },
+  { id: 'chicago', namn: 'Chicago', vilka: '2–4 spelare', sida: 'kort', oppna: oppna('chicago'), sparat: 'chicago', fortsatt: () => fortsatt('chicago') },
+  { id: 'backgammon', namn: 'Backgammon', vilka: '2 spelare', sida: 'brad', oppna: oppna('backgammon'), sparat: 'backgammon', fortsatt: () => fortsatt('backgammon') },
   { id: 'mahjong', namn: 'Mahjong', vilka: '1 spelare', sida: 'brad', oppna: mahjong.visaStart, sparat: 'mahjong', fortsatt: mahjong.fortsatt }
 ];
 const SIDOR = [['kort', 'Kortspel'], ['brad', 'Brädspel']].filter(([id]) => SPEL.some(s => s.sida === id));
@@ -62,5 +68,6 @@ document.querySelectorAll('[data-till="valj"]').forEach(k => k.addEventListener(
 $('valKod').addEventListener('click', () => $('harKod').click());
 
 rita();
-if (!start()) visaValj();
+addEventListener('giv-hem', visaValj);
+if (!franLank() && !start()) visaValj();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -27,7 +27,13 @@ Kortspel och brädspel för telefonen där hjälpen anpassar sig efter spelarens
 
 - `mahjong.js` – brädena och reglerna, `mahjong-bord.js` – bordet
 
-Testerna körs med `node test/motor.mjs` och `node test/patiens.mjs`. Nya filer ska också in i listan i `sw.js`.
+**Crazy Eights, Chicago och Backgammon** (mot AI eller vänner)
+
+- `sallskap.js` – turordning, sparning, inbjudan och vänspel för de tre spelen
+- `crazy.js`, `chicago.js`, `backgammon.js` – regler, AI och råd
+- `kortbord.js` – bordet för Crazy Eights och Chicago, `brade.js` – brädet för Backgammon
+
+Testerna körs med `node test/motor.mjs`, `node test/patiens.mjs` och `node test/bord.mjs`. Nya filer ska också in i listan i `sw.js`.
 
 Inget byggsteg. Starta lokalt med `python3 -m http.server` och öppna `http://localhost:8000`.
 
